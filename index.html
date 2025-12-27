@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Figma Checkbox List</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <ul class="list">
+        <!-- All Pages Checkbox -->
+        <li class="list-item separator">
+          <span class="list-text">All pages</span>
+          <label class="checkbox-wrapper">
+            <input type="checkbox" class="checkbox-input" data-checkbox="all-pages" />
+            <span class="checkbox-custom"></span>
+          </label>
+        </li>
+
+        <!-- Page Checkboxes -->
+        <li class="list-item">
+          <span class="list-text">Page 1</span>
+          <label class="checkbox-wrapper">
+            <input type="checkbox" class="checkbox-input" data-checkbox="page1" />
+            <span class="checkbox-custom"></span>
+          </label>
+        </li>
+
+        <li class="list-item">
+          <span class="list-text">Page 2</span>
+          <label class="checkbox-wrapper">
+            <input type="checkbox" class="checkbox-input" data-checkbox="page2" />
+            <span class="checkbox-custom"></span>
+          </label>
+        </li>
+
+        <li class="list-item">
+          <span class="list-text">Page 3</span>
+          <label class="checkbox-wrapper">
+            <input type="checkbox" class="checkbox-input" data-checkbox="page3" />
+            <span class="checkbox-custom"></span>
+          </label>
+        </li>
+
+        <li class="list-item separator">
+          <span class="list-text">Page 4</span>
+          <label class="checkbox-wrapper">
+            <input type="checkbox" class="checkbox-input" data-checkbox="page4" />
+            <span class="checkbox-custom"></span>
+          </label>
+        </li>
+      </ul>
+
+      <!-- Done Button -->
+      <button class="done-button">Done</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+* {
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #e5e5e5;
+}
+
+
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+.card {
+  width: 420px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 24px 0 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0 24px;
+}
+
+.list-item {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.separator {
+  border-bottom: 1px solid #e6e6e6;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+}
+
+.list-text {
+  font-size: 16px;
+  color: #1f1f1f;
+}
+
+
+
+/* Checkbox Wrapper */
+.checkbox-wrapper {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.checkbox-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}
+
+/* Checkbox Box */
+.checkbox-custom {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 2px solid #d0d0d0;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+/* Checkmark Icon (using ::after pseudo-element) */
+.checkbox-custom::after {
+  content: '';
+  width: 6px;
+  height: 12px;
+  border: solid #ffffff;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+  opacity: 0;
+  transition: opacity 0.15s ease, border-color 0.15s ease, border-width 0.15s ease;
+  position: absolute;
+  margin-top: -1px;
+}
+
+
+
+/* Default Unchecked State */
+.checkbox-input:not(:checked):not(:indeterminate) + .checkbox-custom {
+  background: #ffffff;
+  border-color: #d0d0d0;
+}
+
+/* Hover State (Unchecked) - Faint checkmark outline */
+.checkbox-wrapper:hover .checkbox-input:not(:checked):not(:indeterminate) + .checkbox-custom {
+  border-color: #bdbdbd;
+}
+
+.checkbox-wrapper:hover .checkbox-input:not(:checked):not(:indeterminate) + .checkbox-custom::after {
+  border-color: #d0d0d0;
+  opacity: 0.4;
+  border-width: 0 2px 2px 0;
+}
+
+/* Active/Pressing State (Unchecked) - Light blue border with gray checkmark */
+.checkbox-input:active:not(:checked):not(:indeterminate) + .checkbox-custom {
+  border-color: #4a90e2;
+  background: #ffffff;
+}
+
+.checkbox-input:active:not(:checked):not(:indeterminate) + .checkbox-custom::after {
+  border-color: #8a8a8a;
+  opacity: 1;
+  border-width: 0 2.5px 2.5px 0;
+  width: 6px;
+  height: 12px;
+}
+
+
+
+/* Checked State - Blue background with white checkmark */
+.checkbox-input:checked + .checkbox-custom {
+  background: #4a90e2;
+  border-color: #4a90e2;
+}
+
+.checkbox-input:checked + .checkbox-custom::after {
+  border-color: #ffffff;
+  opacity: 1;
+  border-width: 0 2.5px 2.5px 0;
+  width: 6px;
+  height: 12px;
+}
+
+/* Hover State (Checked) */
+.checkbox-wrapper:hover .checkbox-input:checked + .checkbox-custom {
+  background: #3b7dd1;
+  border-color: #3b7dd1;
+}
+
+.checkbox-wrapper:hover .checkbox-input:checked + .checkbox-custom::after {
+  border-color: #ffffff;
+}
+
+/* Active/Pressing State (Checked) */
+.checkbox-input:active:checked + .checkbox-custom {
+  background: #2d6bb8;
+  border-color: #2d6bb8;
+}
+
+.checkbox-input:active:checked + .checkbox-custom::after {
+  border-color: #ffffff;
+}
+
+
+
+/* Indeterminate State - Horizontal line */
+.checkbox-input:indeterminate + .checkbox-custom {
+  background: #ffffff;
+  border-color: #d0d0d0;
+}
+
+.checkbox-input:indeterminate + .checkbox-custom::after {
+  opacity: 0;
+  width: 10px;
+  height: 2px;
+  border: none;
+  background-color: #999999;
+  border-radius: 1px;
+  transform: translate(-50%, -50%) rotate(0deg);
+  left: 50%;
+  top: 50%;
+  margin-top: 0;
+}
+
+/* Hover State (Indeterminate) */
+.checkbox-wrapper:hover .checkbox-input:indeterminate + .checkbox-custom {
+  border-color: #bdbdbd;
+}
+
+/* CHECKBOX ACCESSIBILITY */
+
+/* Focus Ring */
+.checkbox-input:focus-visible + .checkbox-custom {
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.25);
+}
+
+/* BUTTON COMPONENT */
+
+.done-button {
+  margin: 24px;
+  width: calc(100% - 48px);
+  height: 52px;
+  background: #ffd429;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.done-button:hover {
+  background: #FFD84D;
+}
